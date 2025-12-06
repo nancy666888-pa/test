@@ -1,0 +1,92 @@
+# TalentScout - Project Walkthrough
+
+## Overview
+**TalentScout** is a full-stack recruitment and skill assessment platform built for the Database Systems course (Track 1). It demonstrates efficient data modeling, meaningful queries, and proper database engineering practices.
+
+## Tech Stack
+- **Frontend**: Next.js 14 (App Router), React, Tailwind CSS
+- **Backend**: Next.js API Routes
+- **Database**: PostgreSQL with Prisma ORM
+- **Auth**: NextAuth.js (Credentials Provider)
+
+## Database Schema (3NF)
+
+The schema follows Third Normal Form with 8 tables:
+
+```mermaid
+erDiagram
+    User ||--o{ JobPosition : creates
+    User ||--o{ Application : submits
+    JobPosition ||--o{ Application : receives
+    JobPosition ||--o{ Assessment : has
+    Assessment ||--o{ Question : contains
+    Question ||--o{ QuestionOption : has
+    Assessment ||--o{ AssessmentAttempt : has
+    AssessmentAttempt ||--o{ Answer : contains
+```
+
+## Project Structure
+
+```
+新作业/
+├── prisma/
+│   ├── schema.prisma      # 3NF Database schema
+│   └── seed.ts            # Test data
+├── src/
+│   ├── app/
+│   │   ├── api/           # REST API endpoints
+│   │   │   ├── auth/      # Authentication
+│   │   │   ├── jobs/      # CRUD for jobs
+│   │   │   ├── assessments/# Assessment logic
+│   │   │   └── applications/# Job applications
+│   │   ├── dashboard/     # Protected pages
+│   │   ├── assessment/    # Test-taking interface
+│   │   ├── login/         # Auth pages
+│   │   └── register/
+│   ├── components/        # Reusable components
+│   └── lib/               # Utilities (db.ts)
+└── package.json
+```
+
+## Key Features Implemented
+
+| Feature | Description |
+|---------|-------------|
+| User Roles | RECRUITER, CANDIDATE, ADMIN |
+| Job Management | Create, list, view job postings |
+| Applications | Candidates apply for jobs |
+| Assessments | Timed skill tests (MCQ, Coding, Essay) |
+| Auto-Grading | MCQ answers graded automatically |
+| Dashboard | Role-specific views with stats |
+
+## How to Run
+
+```bash
+cd 新作业
+
+# 1. Install dependencies
+npm install
+
+# 2. Setup environment
+cp .env.example .env
+# Edit .env with your PostgreSQL credentials
+
+# 3. Generate Prisma client
+npm run db:generate
+
+# 4. Run migrations
+npm run db:migrate
+
+# 5. Seed database
+npm run db:seed
+
+# 6. Start dev server
+npm run dev
+```
+
+## Test Accounts
+
+| Role | Email | Password |
+|------|-------|----------|
+| Recruiter | recruiter@talentscout.com | password123 |
+| Candidate | john.doe@email.com | password123 |
